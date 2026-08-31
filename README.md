@@ -1,317 +1,482 @@
-# To-Do List Application
+# 📝 My To-Do List Application
 
-A complete, feature-rich To-Do List application built with Python. This console-based application allows users to efficiently manage their daily tasks with a simple, user-friendly interface.
+A modern, responsive, and feature-rich To-Do List web application built with vanilla HTML, CSS, and JavaScript. Organize your daily tasks with ease using a clean and intuitive interface.
 
-## Features
-
-### Core Functionality
-- ✅ **Add Tasks** - Create new tasks with optional priority and due date
-- ✅ **View Tasks** - Display all, pending, or completed tasks
-- ✅ **Mark Complete** - Mark tasks as completed or pending
-- ✅ **Edit Tasks** - Update task descriptions and details
-- ✅ **Delete Tasks** - Remove tasks from the list
-- ✅ **Search Tasks** - Find tasks by keyword
-- ✅ **Filter by Status** - View tasks filtered by status (All, Pending, Completed)
-- ✅ **Priority Levels** - Assign High, Medium, or Low priority to tasks
-- ✅ **Due Dates** - Set and track due dates for tasks
-- ✅ **Statistics** - View total, completed, and pending task counts
-- ✅ **Persistent Storage** - Tasks are saved automatically and persist between sessions
-- ✅ **Input Validation** - Prevents empty tasks and validates all user input
-- ✅ **Error Handling** - Graceful error messages for invalid operations
-
-## Project Structure
-
-```
-todo-list/
-├── README.md                 # Project documentation
-├── requirements.txt          # Python dependencies (minimal)
-├── src/
-│   ├── main.py              # Entry point of the application
-│   ├── task_manager.py      # Core task management logic
-│   ├── storage.py           # Data persistence layer
-│   └── utils.py             # Utility functions
-└── data/
-    └── tasks.json           # Task data storage (auto-created)
-```
-
-## Installation & Setup
-
-### Requirements
-- Python 3.7 or higher
-- No external dependencies required (uses only Python standard library)
-
-### Steps
-
-1. **Clone or navigate to the repository:**
-   ```bash
-   cd todo-list
-   ```
-
-2. **Ensure Python 3.7+ is installed:**
-   ```bash
-   python --version
-   ```
-
-3. **Run the application:**
-   ```bash
-   python src/main.py
-   ```
-
-   Or if you're on Linux/Mac:
-   ```bash
-   python3 src/main.py
-   ```
-
-## How to Use
-
-### Main Menu
-When you run the application, you'll see a menu with the following options:
-
-```
-======================================
-        TO-DO LIST APPLICATION
-======================================
-1. Add a new task
-2. View all tasks
-3. View pending tasks
-4. View completed tasks
-5. Mark task as completed
-6. Mark task as pending
-7. Edit a task
-8. Delete a task
-9. Search for a task
-10. View statistics
-11. Exit
-======================================
-```
-
-### Example Workflow
-
-#### 1. Adding a Task
-```
-Enter your choice: 1
-Enter task description: Buy groceries
-Add priority? (y/n): y
-Enter priority (high/medium/low): high
-Add due date? (y/n): y
-Enter due date (YYYY-MM-DD): 2026-09-05
-✓ Task added successfully!
-```
-
-#### 2. Viewing Tasks
-```
-Enter your choice: 2
-
-All Tasks:
-┌─────────┬──────────────────┬───────────┬─────────────┬────────────┐
-│ Task ID │ Description      │ Status    │ Priority    │ Due Date   │
-├─────────┼──────────────────┼───────────┼─────────────┼────────────┤
-│ 1       │ Buy groceries    │ Pending   │ High        │ 2026-09-05 │
-│ 2       │ Complete project │ Completed │ High        │ 2026-09-01 │
-└─────────┴──────────────────┴───────────┴─────────────┴────────────┘
-```
-
-#### 3. Marking a Task Complete
-```
-Enter your choice: 5
-Enter task ID to mark as completed: 1
-✓ Task marked as completed!
-```
-
-#### 4. Searching Tasks
-```
-Enter your choice: 9
-Enter search keyword: groceries
-┌─────────┬──────────────────┬───────────┬─────────────┬────────────┐
-│ Task ID │ Description      │ Status    │ Priority    │ Due Date   │
-├─────────┼──────────────────┼───────────┼─────────────┼────────────┤
-│ 1       │ Buy groceries    │ Completed │ High        │ 2026-09-05 │
-└─────────┴──────────────────┴───────────┴─────────────┴────────────┘
-```
-
-#### 5. Viewing Statistics
-```
-Enter your choice: 10
-
-=== STATISTICS ===
-Total Tasks: 2
-Completed Tasks: 1
-Pending Tasks: 1
-Completion Rate: 50.00%
-```
-
-## Technical Details
-
-### Main Components
-
-#### 1. `task_manager.py` - Task Management Logic
-- `TaskManager` class: Core business logic
-- Methods for CRUD operations (Create, Read, Update, Delete)
-- Task filtering and searching functionality
-- Statistics calculation
-
-#### 2. `storage.py` - Data Persistence
-- `StorageManager` class: Handles file I/O
-- JSON-based storage for portability
-- Automatic data validation on load
-- Creates data directory if it doesn't exist
-
-#### 3. `utils.py` - Utility Functions
-- `validate_date()`: Validates date format (YYYY-MM-DD)
-- `validate_priority()`: Validates priority levels
-- `format_table()`: Formats task output in readable table
-- `get_yes_no()`: User input validation for yes/no questions
-
-#### 4. `main.py` - Application Entry Point
-- Menu-driven interface
-- User input handling and validation
-- Application flow control
-
-### Data Structure
-
-Each task is stored as a dictionary:
-```python
-{
-    "id": 1,
-    "description": "Buy groceries",
-    "status": "pending",      # "pending" or "completed"
-    "priority": "high",       # "high", "medium", or "low"
-    "due_date": "2026-09-05", # Format: YYYY-MM-DD or "No date"
-    "created_at": "2026-08-31T10:30:00"
-}
-```
-
-### File Storage
-
-Tasks are automatically saved to `data/tasks.json` in JSON format:
-```json
-{
-  "tasks": [
-    {
-      "id": 1,
-      "description": "Buy groceries",
-      "status": "pending",
-      "priority": "high",
-      "due_date": "2026-09-05",
-      "created_at": "2026-08-31T10:30:00"
-    }
-  ],
-  "next_id": 2
-}
-```
-
-## Input Validation
-
-The application validates:
-- ✓ Empty task descriptions (prevents empty tasks)
-- ✓ Priority levels (only accepts high/medium/low)
-- ✓ Date format (requires YYYY-MM-DD format)
-- ✓ Task IDs (ensures valid, existing task IDs)
-- ✓ Status values (only pending or completed)
-- ✓ User menu choices (1-11 only)
-
-## Error Handling
-
-The application handles:
-- File not found errors gracefully
-- JSON parsing errors with recovery
-- Invalid user input with helpful messages
-- Missing or corrupted data files
-- Attempt to perform operations on non-existent tasks
-
-## Best Practices Implemented
-
-- **Clean Code**: Well-organized functions with clear responsibilities
-- **Separation of Concerns**: Logic, storage, and UI are separate
-- **DRY Principle**: Reusable utility functions
-- **Type Hints**: Function parameters and returns are documented
-- **Error Handling**: Try-except blocks for robust error management
-- **Comments**: Important sections are well-documented
-- **No External Dependencies**: Uses only Python standard library
-- **Beginner-Friendly**: Clear variable names and comments
-
-## Running the Application
-
-### Basic Run
-```bash
-python src/main.py
-```
-
-### Example Session Output
-```
-======================================
-        TO-DO LIST APPLICATION
-======================================
-
-Welcome to your To-Do List Manager!
-Your tasks are automatically saved.
-
-1. Add a new task
-2. View all tasks
-3. View pending tasks
-4. View completed tasks
-5. Mark task as completed
-6. Mark task as pending
-7. Edit a task
-8. Delete a task
-9. Search for a task
-10. View statistics
-11. Exit
-======================================
-
-Enter your choice: 2
-
-All Tasks:
-┌─────────┬──────────────────────┬───────────┬─────────────┬────────────┐
-│ Task ID │ Description          │ Status    │ Priority    │ Due Date   │
-├─────────┼──────────────────────┼───────────┼─────────────┼────────────┤
-│ 1       │ Buy groceries        │ Pending   │ High        │ 2026-09-05 │
-│ 2       │ Complete assignment  │ Pending   │ Medium      │ 2026-09-03 │
-│ 3       │ Call dentist         │ Completed │ Low         │ 2026-09-01 │
-└─────────┴──────────────────────┴───────────┴─────────────┴────────────┘
-
-Enter your choice: 10
-
-=== STATISTICS ===
-Total Tasks: 3
-Completed Tasks: 1
-Pending Tasks: 2
-Completion Rate: 33.33%
-
-Enter your choice: 11
-Thank you for using the To-Do List Application. Goodbye!
-```
-
-## Troubleshooting
-
-### Issue: "ModuleNotFoundError: No module named 'src'"
-**Solution**: Make sure you're running the application from the root directory using `python src/main.py`
-
-### Issue: "Permission denied" error
-**Solution**: Ensure you have write permissions in the current directory for creating/updating the `data/` folder
-
-### Issue: Tasks not saving
-**Solution**: Verify that the `data/` directory exists and is writable. The application will create it automatically.
-
-## Future Enhancements (Optional)
-
-- Add task categories/tags
-- Implement task reminders
-- Add recurring tasks
-- Export tasks to CSV/PDF
-- Add dark mode for console
-- Implement task history
-- Add collaborative features
-- Create a GUI version with Tkinter
-
-## License
-
-This project is open source and available for educational purposes.
-
-## Support
-
-For issues or questions, please open an issue in the GitHub repository.
+**Live Demo:** Simply open `index.html` in your browser to get started!
 
 ---
 
-**Happy task managing! 🎯**
+## ✨ Features
+
+### Core Functionality
+- ✅ **Add Tasks** - Create new tasks with priority and due dates
+- ✅ **Manage Tasks** - Edit, delete, and mark tasks as complete
+- ✅ **Task Completion** - Toggle tasks between pending and completed states
+- ✅ **Priorities** - Assign High, Medium, or Low priority to each task
+- ✅ **Due Dates** - Set and track task due dates
+- ✅ **Search** - Find tasks by keyword instantly
+- ✅ **Filter & Sort** - Filter by status, priority, and sort by date or priority
+- ✅ **Statistics** - View total, active, and completed task counts in real-time
+- ✅ **Local Storage** - Tasks persist automatically between sessions
+- ✅ **Input Validation** - Prevents empty tasks and validates all inputs
+- ✅ **Responsive Design** - Works seamlessly on desktop, tablet, and mobile
+- ✅ **Accessibility** - Semantic HTML, ARIA labels, keyboard navigation
+- ✅ **Clean UI** - Modern design with smooth animations and transitions
+
+---
+
+## 🎯 Project Structure
+
+```
+todo-list/
+│
+├── index.html              # Main HTML file
+├── css/
+│   └── style.css          # Complete styling with CSS variables
+├── js/
+│   └── script.js          # Vanilla JavaScript application logic
+├── README.md              # This file
+└── LICENSE                # Project license
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- A modern web browser (Chrome, Firefox, Safari, Edge, etc.)
+- No backend server required
+- No additional dependencies needed
+
+### Installation
+
+1. **Clone or download the repository:**
+   ```bash
+   git clone https://github.com/sharonthecr7-cloud/todo-list.git
+   cd todo-list
+   ```
+
+2. **Open in your browser:**
+   - **Option A:** Double-click `index.html` to open it directly
+   - **Option B:** Right-click `index.html` → "Open with" → Select your browser
+   - **Option C:** Use a local server (recommended):
+     ```bash
+     # Python 3
+     python -m http.server 8000
+     
+     # Python 2
+     python -m SimpleHTTPServer 8000
+     
+     # Node.js (with http-server)
+     npx http-server
+     ```
+   - Then navigate to `http://localhost:8000` in your browser
+
+3. **Start managing your tasks!**
+
+---
+
+## 📖 How to Use
+
+### Adding a Task
+
+1. Enter your task description in the "Enter a new task..." input field
+2. Optionally select a priority (Low, Medium, High)
+3. Optionally set a due date
+4. Click "Add Task" or press Enter
+5. Your task appears in the task list
+
+**Tips:**
+- Task descriptions cannot be empty
+- Default priority is "Medium"
+- Due dates are optional
+- The app saves automatically
+
+### Managing Tasks
+
+#### Mark as Complete/Incomplete
+- Click the checkbox next to a task to mark it as complete
+- Completed tasks show with a strikethrough effect
+- Click again to mark as pending
+
+#### Edit a Task
+- Click the "✏️ Edit" button on any task
+- Modify the description, priority, or due date
+- Click "Save Changes" to update
+- Click "Cancel" to discard changes
+
+#### Delete a Task
+- Click the "🗑️ Delete" button on any task
+- Confirm the deletion in the dialog
+- The task is permanently removed
+
+### Searching and Filtering
+
+#### Search Tasks
+1. Enter keywords in the "Search tasks..." field
+2. Results update instantly as you type
+3. Search works across task descriptions, priority, and status
+
+#### Filter by Status
+- **All Tasks** - Show all tasks
+- **Active** - Show only pending tasks
+- **Completed** - Show only completed tasks
+
+#### Filter by Priority
+- Select a priority level to show only tasks with that priority
+- Choose "All Priorities" to show tasks of all priorities
+
+#### Sort Tasks
+- **Newest First** - Most recently created tasks appear first
+- **Oldest First** - Oldest tasks appear first
+- **Due Date** - Tasks sorted by due date (soonest first)
+- **Priority** - Tasks sorted by priority (High → Medium → Low)
+
+### Statistics
+
+The statistics section displays:
+- **Total Tasks** - Total number of tasks created
+- **Active** - Number of pending tasks
+- **Completed** - Number of completed tasks
+
+These update automatically whenever you add, edit, or complete a task.
+
+### Clear Completed Tasks
+
+1. Click the "🗑️ Clear Completed" button
+2. Confirm the action in the dialog
+3. All completed tasks are removed instantly
+
+---
+
+## 🛠️ Technical Details
+
+### HTML Structure (`index.html`)
+
+- **Semantic HTML5** with proper `<header>`, `<main>`, `<section>` tags
+- **Form controls** with labels and ARIA attributes for accessibility
+- **Modal dialog** for editing tasks
+- **Responsive viewport** meta tag for mobile devices
+
+### CSS Features (`css/style.css`)
+
+- **CSS Variables** for easy customization of colors, spacing, and typography
+- **Responsive Grid Layout** using CSS Grid and Flexbox
+- **Mobile-First Design** with media queries for tablets and mobile
+- **Smooth Animations** and transitions (slideIn, modalSlideIn)
+- **Accessibility Features** including focus states, high contrast colors
+- **Dark Mode Ready** - Can be easily extended for dark mode support
+
+#### Key CSS Variables:
+```css
+--primary-color: #4f46e5
+--danger-color: #ef4444
+--success-color: #10b981
+--bg-primary: #ffffff
+--text-primary: #1e293b
+--shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1)
+/* ... and many more! */
+```
+
+### JavaScript (`js/script.js`)
+
+#### TaskManager Class
+The core of the application with methods:
+
+**Task Operations:**
+- `addTask()` - Add a new task
+- `toggleTask(taskId)` - Mark task complete/incomplete
+- `deleteTask(taskId)` - Delete a task
+- `handleEditTask(e)` - Update task details
+
+**UI Management:**
+- `render()` - Render tasks to DOM
+- `renderTasks()` - Create task HTML elements
+- `openEditModal(taskId)` - Show edit dialog
+- `closeModal()` - Hide edit dialog
+
+**Filtering & Searching:**
+- `getFilteredTasks()` - Apply all filters and search
+- `filterTasks(status, priority)` - Filter by status and priority
+- `searchTasks(keyword)` - Search tasks by keyword
+- `sortTasks(method)` - Sort by different criteria
+
+**Data Persistence:**
+- `saveTasks()` - Save to localStorage
+- `loadTasks()` - Load from localStorage
+- `updateStatistics()` - Update statistics display
+
+**Utilities:**
+- `formatDate(dateString)` - Format dates for display
+- `getPriorityEmoji(priority)` - Get emoji for priority level
+- `escapeHTML(text)` - Prevent XSS attacks
+
+---
+
+## 💾 Local Storage
+
+### How It Works
+
+The application uses the browser's **localStorage API** to persist data:
+
+1. **Automatic Saving** - Tasks are saved whenever you add, edit, delete, or toggle completion
+2. **Session Persistence** - Tasks remain available after closing the browser
+3. **Page Refresh** - Tasks load automatically when you reopen the page
+4. **Data Format** - Tasks stored as JSON array with the key `'todoListTasks'`
+
+### Data Structure
+
+Each task is stored as an object:
+```javascript
+{
+    id: 1693468800000,              // Unique timestamp-based ID
+    description: "Buy groceries",   // Task title
+    priority: "high",               // low, medium, or high
+    dueDate: "2026-09-15",         // YYYY-MM-DD format or null
+    completed: false,               // true or false
+    createdAt: "2026-08-31T..."    // ISO 8601 timestamp
+}
+```
+
+### Storage Inspector
+
+To view saved tasks in your browser:
+
+1. Open DevTools (F12 or Ctrl+Shift+I)
+2. Go to **Application** → **Local Storage** → Your site
+3. Look for the key `'todoListTasks'`
+4. View or edit the JSON data directly
+
+### Clear Storage
+
+To clear all tasks:
+```javascript
+// In browser console
+localStorage.removeItem('todoListTasks');
+```
+
+---
+
+## 🎨 Customization
+
+### Change Colors
+
+Edit the CSS variables in `css/style.css`:
+
+```css
+:root {
+    --primary-color: #your-color;
+    --danger-color: #your-color;
+    /* ... other colors ... */
+}
+```
+
+### Change Font
+
+Replace the font family in CSS variables:
+```css
+--font-family: 'Your Font Name', sans-serif;
+```
+
+### Adjust Spacing
+
+Modify the spacing variables:
+```css
+--spacing-md: 1.5rem;  /* Increase spacing */
+--spacing-lg: 2rem;
+```
+
+---
+
+## ♿ Accessibility Features
+
+The application is built with accessibility in mind:
+
+- **Semantic HTML** - Proper use of `<label>`, `<button>`, form controls
+- **ARIA Labels** - All inputs and buttons have descriptive ARIA labels
+- **Keyboard Navigation** - Full keyboard support for all functions
+- **Focus Management** - Clear focus indicators on interactive elements
+- **Color Contrast** - WCAG AA compliant color combinations
+- **Reduced Motion** - Respects `prefers-reduced-motion` media query
+- **Screen Reader Support** - Proper semantic structure for screen readers
+
+---
+
+## 📱 Responsive Design
+
+### Breakpoints
+
+- **Desktop** (>768px) - Full layout with all features
+- **Tablet** (481px-768px) - Adjusted layout with responsive grid
+- **Mobile** (<480px) - Optimized single-column layout
+
+### Features on Mobile
+
+- Touch-friendly button sizes (minimum 44x44px)
+- Optimized form layout
+- Readable text sizes
+- Smooth scrolling
+- Stackable components
+
+---
+
+## 🔒 Security
+
+- **XSS Prevention** - HTML is escaped before rendering
+- **Input Validation** - All user inputs are validated
+- **No External Dependencies** - Reduces security risks
+- **No Sensitive Data** - Only stores task data locally
+- **HTTPS Ready** - Safe for deployment on HTTPS servers
+
+---
+
+## 🚀 Future Enhancements
+
+Here are some ideas for extending the application:
+
+### Features
+- 📁 **Task Categories/Tags** - Organize tasks by tags
+- 🔔 **Notifications** - Browser notifications for due tasks
+- 🔄 **Recurring Tasks** - Repeat tasks on a schedule
+- 📊 **Statistics Dashboard** - Detailed analytics and charts
+- 🎨 **Dark Mode** - Toggle between light and dark themes
+- 📤 **Export/Import** - Export to CSV or JSON
+- 🌐 **Cloud Sync** - Sync across devices with a backend
+- 👥 **Collaboration** - Share tasks with others
+- ⏰ **Time Tracking** - Track time spent on tasks
+- 🎯 **Goals & Milestones** - Set and track project goals
+
+### Technical
+- Convert to React/Vue.js for scalability
+- Add a Node.js/Express backend
+- Implement database storage (MongoDB, PostgreSQL)
+- Create mobile app versions (React Native, Flutter)
+- Add unit and integration tests
+- Implement CI/CD pipeline
+- Deploy to hosting platform (Netlify, Vercel)
+
+---
+
+## 📸 Screenshots
+
+### Main Interface
+- Clean header with title and subtitle
+- Add task form with priority and date selectors
+- Search and filter controls
+- Statistics cards showing task counts
+- Task list with completed task indicators
+- Empty state message when no tasks exist
+
+### Task Items
+- Checkbox for completion status
+- Task description with strikethrough when completed
+- Priority badge with color coding
+- Due date display
+- Creation date
+- Edit and Delete buttons
+
+### Edit Modal
+- Modal dialog for editing task details
+- Form fields for description, priority, and due date
+- Save and Cancel buttons
+
+---
+
+## 🔧 Browser Support
+
+| Browser | Support |
+|---------|---------|
+| Chrome/Edge | ✅ Full Support |
+| Firefox | ✅ Full Support |
+| Safari | ✅ Full Support |
+| Opera | ✅ Full Support |
+| IE 11 | ⚠️ Limited (use polyfills) |
+
+---
+
+## 📝 Code Standards
+
+The project follows best practices:
+
+- **Clean Code** - Clear, readable variable and function names
+- **Modular Structure** - Separate HTML, CSS, and JavaScript
+- **Comments** - Important sections are well-documented
+- **No Duplicates** - DRY (Don't Repeat Yourself) principle
+- **Semantic HTML** - Proper element usage
+- **CSS Organization** - Organized with clear sections
+- **JavaScript OOP** - Class-based architecture
+- **Error Handling** - Try-catch blocks for localStorage operations
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! To contribute:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+---
+
+## 👨‍💻 Author
+
+**sharonthecr7-cloud**
+
+- GitHub: [@sharonthecr7-cloud](https://github.com/sharonthecr7-cloud)
+- Repository: [todo-list](https://github.com/sharonthecr7-cloud/todo-list)
+
+---
+
+## ❓ FAQ
+
+### Q: Will my tasks be saved if I close the browser?
+**A:** Yes! Tasks are automatically saved to localStorage and will be restored when you reopen the application.
+
+### Q: Can I export my tasks?
+**A:** Not yet, but this is planned for future versions. You can currently view tasks in the browser's DevTools.
+
+### Q: Is there a server-side version?
+**A:** No, this is a client-side only application. A backend version is planned for future releases.
+
+### Q: Can I use this on mobile?
+**A:** Yes! The application is fully responsive and works on mobile devices, tablets, and desktops.
+
+### Q: Is my data secure?
+**A:** Your data is stored locally on your device using localStorage. It's not sent to any server.
+
+### Q: Can I delete all tasks at once?
+**A:** The "Clear Completed" button removes all completed tasks. For more options, you can manually delete tasks one by one.
+
+### Q: How do I report a bug?
+**A:** Please open an issue on the GitHub repository with a detailed description of the bug.
+
+---
+
+## 🙏 Support
+
+If you find this project helpful, please:
+- ⭐ Star the repository
+- 🐛 Report bugs
+- 💡 Suggest features
+- 🤝 Contribute improvements
+
+---
+
+## 📞 Contact
+
+For questions or suggestions, feel free to open an issue or contact the author.
+
+---
+
+**Happy task managing! 🎯✨**
+
+Last updated: August 31, 2026
