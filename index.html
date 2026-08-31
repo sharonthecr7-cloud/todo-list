@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List - Organize Your Day</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="header__title">📝 My To-Do List</h1>
+            <p class="header__subtitle">Organize your day, one task at a time.</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Add Task Section -->
+            <section class="add-task-section">
+                <h2 class="section-title">Add a New Task</h2>
+                <form class="add-task-form" id="addTaskForm">
+                    <div class="form-group">
+                        <input 
+                            type="text" 
+                            id="taskInput" 
+                            class="task-input" 
+                            placeholder="Enter a new task..."
+                            aria-label="Task input"
+                            required
+                        >
+                        <span class="error-message" id="errorMessage"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prioritySelect" class="form-label">Priority</label>
+                            <select id="prioritySelect" class="priority-select" aria-label="Task priority">
+                                <option value="low">🟢 Low</option>
+                                <option value="medium" selected>🟡 Medium</option>
+                                <option value="high">🔴 High</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dueDateInput" class="form-label">Due Date</label>
+                            <input 
+                                type="date" 
+                                id="dueDateInput" 
+                                class="date-input"
+                                aria-label="Task due date"
+                            >
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" aria-label="Add task button">
+                            ➕ Add Task
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Search and Filter Section -->
+            <section class="search-filter-section">
+                <h2 class="section-title">Search & Filter</h2>
+                <div class="search-bar">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Search tasks..."
+                        aria-label="Search tasks"
+                    >
+                    <span class="search-icon">🔍</span>
+                </div>
+
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <label for="statusFilter" class="form-label">Status</label>
+                        <select id="statusFilter" class="filter-select" aria-label="Filter by status">
+                            <option value="all">All Tasks</option>
+                            <option value="active">Active</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="priorityFilter" class="form-label">Priority</label>
+                        <select id="priorityFilter" class="filter-select" aria-label="Filter by priority">
+                            <option value="all">All Priorities</option>
+                            <option value="high">🔴 High</option>
+                            <option value="medium">🟡 Medium</option>
+                            <option value="low">🟢 Low</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="sortSelect" class="form-label">Sort</label>
+                        <select id="sortSelect" class="filter-select" aria-label="Sort tasks">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="duedate">Due Date</option>
+                            <option value="priority">Priority</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section class="statistics-section">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalTasks">0</div>
+                    <div class="stat-label">Total Tasks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeTasks">0</div>
+                    <div class="stat-label">Active</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completedTasks">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+            </section>
+
+            <!-- Task List Section -->
+            <section class="tasks-section">
+                <div class="tasks-header">
+                    <h2 class="section-title">Your Tasks</h2>
+                    <button id="clearCompletedBtn" class="btn btn-secondary" aria-label="Clear completed tasks">
+                        🗑️ Clear Completed
+                    </button>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-state__icon">📭</div>
+                    <p class="empty-state__message">No tasks yet. Add a task to get started!</p>
+                </div>
+
+                <!-- Tasks List -->
+                <div class="tasks-list" id="tasksList"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3 class="modal__title">Edit Task</h3>
+                <button class="modal__close" id="closeModal" aria-label="Close modal">✕</button>
+            </div>
+            <form id="editForm" class="modal__form">
+                <div class="form-group">
+                    <label for="editTaskInput" class="form-label">Task</label>
+                    <input 
+                        type="text" 
+                        id="editTaskInput" 
+                        class="task-input"
+                        aria-label="Edit task input"
+                        required
+                    >
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editPrioritySelect" class="form-label">Priority</label>
+                        <select id="editPrioritySelect" class="priority-select" aria-label="Edit task priority">
+                            <option value="low">🟢 Low</option>
+                            <option value="medium" selected>🟡 Medium</option>
+                            <option value="high">🔴 High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDueDateInput" class="form-label">Due Date</label>
+                        <input 
+                            type="date" 
+                            id="editDueDateInput" 
+                            class="date-input"
+                            aria-label="Edit task due date"
+                        >
+                    </div>
+                </div>
+                <div class="modal__actions">
+                    <button type="submit" class="btn btn-primary" aria-label="Save changes">Save Changes</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEdit" aria-label="Cancel edit">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
